@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>8‑bit Avatar Maker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <!-- Sidebar: list of categories. Each button has a data‑cat attribute that
+           matches the property name used in the script (e.g. "face", "skin", etc.).
+           SVG icons are inlined and use currentColor for their stroke/fill so
+           they inherit the button's color. -->
+      <nav class="sidebar">
+        <button data-cat="face" class="side-item active" aria-label="Face">
+          <svg class="icon" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+          </svg>
+          <span>Face</span>
+        </button>
+        <button data-cat="skin" class="side-item" aria-label="Skin tone">
+          <svg class="icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8" />
+          </svg>
+          <span>Skin tone</span>
+        </button>
+        <button data-cat="eyes" class="side-item" aria-label="Eyes">
+          <svg class="icon" viewBox="0 0 24 24">
+            <rect x="6" y="10" width="3" height="3" />
+            <rect x="15" y="10" width="3" height="3" />
+          </svg>
+          <span>Eyes</span>
+        </button>
+        <button data-cat="brows" class="side-item" aria-label="Brows">
+          <svg class="icon" viewBox="0 0 24 24">
+            <rect x="5" y="7" width="5" height="2" />
+            <rect x="14" y="7" width="5" height="2" />
+          </svg>
+          <span>Brows</span>
+        </button>
+        <button data-cat="eyewear" class="side-item" aria-label="Eyewear">
+          <svg class="icon" viewBox="0 0 24 24">
+            <rect x="4" y="9" width="6" height="6" rx="1" />
+            <rect x="14" y="9" width="6" height="6" rx="1" />
+            <rect x="10" y="12" width="4" height="2" />
+          </svg>
+          <span>Eyewear</span>
+        </button>
+        <button data-cat="nose" class="side-item" aria-label="Nose">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M12 7v7l-2 3" />
+          </svg>
+          <span>Nose</span>
+        </button>
+        <button data-cat="mouth" class="side-item" aria-label="Mouth">
+          <svg class="icon" viewBox="0 0 24 24">
+            <rect x="7" y="15" width="10" height="2" rx="1" />
+          </svg>
+          <span>Mouth</span>
+        </button>
+        <button data-cat="hair" class="side-item" aria-label="Hair">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M4 10c1-4 5-6 8-6s7 2 8 6v2H4z" />
+          </svg>
+          <span>Hair</span>
+        </button>
+        <button data-cat="acc" class="side-item" aria-label="Accessories">
+          <svg class="icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="2" />
+            <path d="M12 4v4M12 16v4" />
+          </svg>
+          <span>Accessories</span>
+        </button>
+        <button data-cat="bg" class="side-item" aria-label="Background">
+          <svg class="icon" viewBox="0 0 24 24">
+            <rect x="4" y="4" width="16" height="16" />
+          </svg>
+          <span>Background</span>
+        </button>
+      </nav>
+
+      <!-- Stage: holds the circular preview, top‑right controls, and the options panel. -->
+      <div class="stage">
+        <div class="circle">
+          <!-- The canvas is sized at 64×64 * scale (10) = 640×640 so that
+               vector shapes drawn by the script are crisp and unpixelated. -->
+          <canvas id="avatar-canvas" width="640" height="640"></canvas>
+        </div>
+        <div class="controls">
+          <button id="reset-btn" class="secondary">Reset</button>
+          <button id="random-btn" class="secondary">Randomize</button>
+          <button id="save-btn" class="primary">Save</button>
+        </div>
+        <div id="options-panel" class="panel"></div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
